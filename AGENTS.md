@@ -64,3 +64,7 @@ There is no centralized test runner. Each category directory typically has its o
 - Many library examples require matching ROCm versions and installed library packages.
 - Windows examples reference Visual Studio solution files; Linux developers can ignore them or use CMake.
 - GPU architecture-specific code may need `-DCMAKE_HIP_ARCHITECTURES=gfx90a` or similar.
+
+## CI policy
+
+Never use GitHub Actions in this project. Do not create or commit `.github/workflows/` files, ever. If automation is needed, run it locally.

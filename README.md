@@ -1,20 +1,20 @@
 # ROCm Examples
 
-This repository is a collection of examples to enable new users to start using
-ROCm, as well as provide more advanced examples for experienced users.
+This repository collects runnable examples for the ROCm software stack. Some of them are small starting points for people who are new to ROCm, others go deeper for readers who already work with it.
 
-The examples are structured in several categories:
+The examples are grouped into the following categories:
 
-- [HIP-Basic](https://github.com/ROCm/rocm-examples/tree/amd-staging/HIP-Basic/) showcases some basic functionality without any additional dependencies
-- [HIP-Doc](https://github.com/ROCm/rocm-examples/tree/amd-staging/HIP-Doc/) contains the example codes that are shown in the [HIP documentation](https://rocm.docs.amd.com/projects/HIP/en/latest/)
-- [Libraries](https://github.com/ROCm/rocm-examples/tree/amd-staging/Libraries/) contains examples for ROCm-libraries, that provide higher-level functionality
-- [Applications](https://github.com/ROCm/rocm-examples/tree/amd-staging/Applications/) showcases some common applications, using HIP to accelerate them
-- [Systems](https://github.com/ROCm/rocm-examples/tree/amd-staging/Systems/) contains examples for ROCm-systems, such as hipFile for GPU-direct storage I/O
+- [HIP-Basic](https://github.com/ROCm/rocm-examples/tree/amd-staging/HIP-Basic/): basic HIP functionality, with no dependencies beyond HIP itself
+- [HIP-Doc](https://github.com/ROCm/rocm-examples/tree/amd-staging/HIP-Doc/): the example code used in the [HIP documentation](https://rocm.docs.amd.com/projects/HIP/en/latest/)
+- [Libraries](https://github.com/ROCm/rocm-examples/tree/amd-staging/Libraries/): examples for the ROCm libraries, which build higher-level functionality on top of HIP
+- [Applications](https://github.com/ROCm/rocm-examples/tree/amd-staging/Applications/): common applications accelerated with HIP
+- [Systems](https://github.com/ROCm/rocm-examples/tree/amd-staging/Systems/): examples for ROCm system libraries, such as hipFile for GPU-direct storage I/O
+- [AI](https://github.com/ROCm/rocm-examples/tree/amd-staging/AI/): instructions for using ROCm in AI workloads
+- [Tutorials](https://github.com/ROCm/rocm-examples/tree/amd-staging/Tutorials/): code that accompanies the HIP tutorials in [the HIP documentation](https://rocm.docs.amd.com/projects/HIP/en/latest/tutorial/saxpy.html)
 
-- [AI](https://github.com/ROCm/rocm-examples/tree/amd-staging/AI/) contains instructions on how to use ROCm for AI
-- [Tutorials](https://github.com/ROCm/rocm-examples/tree/amd-staging/Tutorials/) contains the code accompanying the HIP Tutorials that can be found in [the HIP documentation](https://rocm.docs.amd.com/projects/HIP/en/latest/tutorial/saxpy.html).
+On Linux the suite builds with CMake (version 3.21 or newer) against a ROCm installation, or with GNU Make for the subset of examples that support it. On Windows it builds with Visual Studio 2019 or 2022 and the HIP SDK for Windows, either from the provided solution files or from CMake with Ninja. Some examples need extra libraries such as FFmpeg, OpenCV, GLFW3, or Vulkan, so check the individual example directories for their own prerequisites.
 
-For a full overview over the examples see the section [repository contents](#repository-contents).
+A full listing of every example, with a short description of each, is in the [repository contents](#repository-contents) section.
 
 ## Prerequisites
 
@@ -52,7 +52,7 @@ See [CMake build options](#cmake-build-options) for an overview of build options
 
 #### Make
 
-Only a subset of the examples support building via Make. Some examples depend on external libraries (e.g. FFmpeg, OpenCV, GLFW3, Vulkan). Run `configure.sh` before building to detect which dependencies are available — examples with missing dependencies will be skipped automatically.
+Only a subset of the examples support building via Make. Some examples depend on external libraries (e.g. FFmpeg, OpenCV, GLFW3, Vulkan). Run `configure.sh` before building to detect which dependencies are available - examples with missing dependencies will be skipped automatically.
 
 - `$ git clone https://github.com/ROCm/rocm-examples.git`
 - `$ cd rocm-examples`
@@ -61,7 +61,7 @@ Only a subset of the examples support building via Make. Some examples depend on
 
 The configure script writes a `config.mk` file that each Makefile includes to check for required dependencies. To rebuild after installing new libraries, re-run `./configure.sh` and then `make clean && make`.
 
-`make test` from the repo root cascades through every leaf Makefile and runs each example binary as a smoke test. A leaf can declare its test invocation via the `TEST_ARGS` variable (e.g. `TEST_ARGS := graph4096.txt` in `HIP-Doc/Tutorials/Programming-Patterns/bfs/Makefile`); the default is no arguments. To override at runtime — for example to point a rocDecode test at custom video data — set `TEST_ARGS` on the command line or in the environment:
+`make test` from the repo root cascades through every leaf Makefile and runs each example binary as a smoke test. A leaf can declare its test invocation via the `TEST_ARGS` variable (e.g. `TEST_ARGS := graph4096.txt` in `HIP-Doc/Tutorials/Programming-Patterns/bfs/Makefile`); the default is no arguments. To override at runtime - for example to point a rocDecode test at custom video data - set `TEST_ARGS` on the command line or in the environment:
 
 ```sh
 make test TEST_ARGS="--size=8192 --verbose"     # one-off
@@ -593,10 +593,10 @@ The following options are available when building with CMake.
     - [plan_d2z](https://github.com/ROCm/rocm-examples/tree/amd-staging/Libraries/hipFFT/plan_d2z): Forward fast Fourier transform for 1D, 2D, and 3D real input using a simple plan in hipFFT.
     - [plan_z2z](https://github.com/ROCm/rocm-examples/tree/amd-staging/Libraries/hipFFT/plan_z2z): Forward fast Fourier transform for 1D, 2D, and 3D complex input using a simple plan in hipFFT.
   - [rocRAND](https://github.com/ROCm/rocm-examples/tree/amd-staging/Libraries/rocRAND/)
-    - [c_cpp_api](/Libraries/rocRAND/c_cpp_api/): rocRAND's C/C++ API examples.
-      - [simple_distributions_cpp](/Libraries/rocRAND/c_cpp_api/simple_distributions_cpp/): A command-line app to compare random number generation on the CPU and on the GPU with rocRAND.
-    - [device_api](/Libraries/rocRAND/device_api/): rocRAND's device API examples.
-      - [pseudorandom_generations](/Libraries/rocRAND/device_api/pseudorandom_generations): Simple program that shows how to generate random values with rocRAND's pseudorandom generators.
+    - c_cpp_api: rocRAND's C/C++ API examples.
+      - simple_distributions_cpp: A command-line app to compare random number generation on the CPU and on the GPU with rocRAND.
+    - device_api: rocRAND's device API examples.
+      - pseudorandom_generations: Simple program that shows how to generate random values with rocRAND's pseudorandom generators.
   - [rocSOLVER](https://github.com/ROCm/rocm-examples/tree/amd-staging/Libraries/rocSOLVER/)
     - [getf2](https://github.com/ROCm/rocm-examples/tree/amd-staging/Libraries/rocSOLVER/getf2): Program that showcases how to perform a LU factorization with rocSOLVER.
     - [getri](https://github.com/ROCm/rocm-examples/tree/amd-staging/Libraries/rocSOLVER/getri): Program that showcases matrix inversion by LU-decomposition using rocSOLVER.
